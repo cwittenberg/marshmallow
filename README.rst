@@ -65,6 +65,12 @@ Get it now
 
     $ pip install -U marshmallow
 
+Run it now, within your browser:
+
+.. image:: https://env.now/badges/run-now.svg
+   :target: https://env.now/bash+python/gh/marshmallow-code/marshmallow?entrypoint=bootup.run
+   :alt: Run now on env.now
+
 .. end elevator-pitch
 
 Documentation

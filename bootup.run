@@ -1,0 +1,21 @@
+#!/bin/sh
+set -eu
+
+cd "$(dirname "$0")"
+export PYTHONPATH="$PWD/src"
+exec python3 - <<'PY'
+from marshmallow import Schema, ValidationError, fields
+
+
+class User(Schema):
+    name = fields.Str(required=True)
+    age = fields.Int(required=True)
+
+
+schema = User()
+print(schema.load({"name": "Ada", "age": "37"}))
+try:
+    schema.load({"age": "not a number"})
+except ValidationError as error:
+    print("Validation errors:", error.messages)
+PY
